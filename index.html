@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #c98a7d; /* 莫蘭迪玫瑰金 */
+            --primary: #c98a7d;
             --primary-light: #e5b3a9;
             --bg-color: #faf7f2;
             --text-main: #5c5350;
@@ -26,7 +26,6 @@
 
         body {
             font-family: 'Noto Serif TC', serif;
-            /* 高級珍珠光感漸層背景 */
             background: radial-gradient(circle at 50% 0%, #fffefe 0%, #f7ebe8 45%, #eadecf 100%);
             min-height: 100vh;
             display: flex;
@@ -37,7 +36,6 @@
             position: relative;
         }
 
-        /* ===== 背景螢火蟲/光暈特效 ===== */
         .firefly {
             position: absolute;
             border-radius: 50%;
@@ -54,7 +52,6 @@
             100% { transform: translateY(-50px) translateX(30px) scale(1.2); opacity: 0.3; }
         }
 
-        /* ===== 狀態切換類別 ===== */
         .screen {
             position: absolute;
             width: 100%;
@@ -73,7 +70,6 @@
             transform: scale(0.95);
         }
 
-        /* ===== 第一幕：長按指紋解鎖 ===== */
         .unlock-container {
             text-align: center;
             display: flex;
@@ -115,7 +111,6 @@
             animation: pulse 2s infinite;
         }
 
-        /* ===== 第二幕：邀請函 ===== */
         .card {
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
@@ -189,7 +184,6 @@
             animation: blink 0.8s infinite;
         }
 
-        /* 按鈕容器（彈性置中） */
         .btn-container {
             display: flex;
             justify-content: center; 
@@ -222,7 +216,6 @@
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        /* 修復後的拒絕按鈕：加入了平滑飛行特效 (transition) */
         #no-btn {
             background-color: rgba(255, 255, 255, 0.8);
             color: var(--text-light);
@@ -233,7 +226,6 @@
             white-space: nowrap; 
             width: max-content;  
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            /* 平滑移動動畫設定 */
             transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
                         top 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
                         background-color 0.3s, 
@@ -241,7 +233,6 @@
                         transform 0.2s;
         }
 
-        /* ===== 第三幕：高級 VIP 票券 ===== */
         .ticket {
             background: #fff;
             width: 90%;
@@ -354,7 +345,6 @@
             animation: pulse 2s infinite;
         }
 
-        /* ===== 動畫與特效 ===== */
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.6; transform: scale(0.98); }
@@ -394,12 +384,9 @@
 </head>
 <body>
 
-    <!-- 隨機生成的浪漫光暈 -->
     <div class="firefly" style="top: 20%; left: 10%; width: 30px; height: 30px; animation-delay: 0s;"></div>
     <div class="firefly" style="top: 70%; left: 80%; width: 40px; height: 40px; animation-delay: 2s;"></div>
     <div class="firefly" style="top: 40%; left: 70%; width: 25px; height: 25px; animation-delay: 4s;"></div>
-
-    <!-- 第一幕：長按解鎖 -->
     <div id="screen-1" class="screen">
         <div class="unlock-container">
             <div class="fingerprint-btn" id="unlock-btn">
@@ -410,7 +397,6 @@
         </div>
     </div>
 
-    <!-- 第二幕：打字機邀請函 -->
     <div id="screen-2" class="screen hidden">
         <div class="card">
             <div style="text-align: center;">
@@ -422,8 +408,7 @@
             <div class="typewriter-text">
                 <span id="text-content"></span><span class="cursor" id="cursor"></span>
             </div>
-            
-            <!-- 按鈕容器，預設並排 -->
+
             <div class="btn-container" id="btn-container">
                 <button id="yes-btn">我願意 💖</button>
                 <button id="no-btn">先不要</button>
@@ -431,7 +416,6 @@
         </div>
     </div>
 
-    <!-- 第三幕：VIP 票券 -->
     <div id="screen-3" class="screen hidden">
         <div class="ticket">
             <div class="ticket-header">
@@ -481,8 +465,6 @@
         const btnContainer = document.getElementById('btn-container');
         const yesBtn = document.getElementById('yes-btn');
         const noBtn = document.getElementById('no-btn');
-
-        // ===== 1. 長按解鎖邏輯 =====
         let holdTimer;
 
         const startUnlock = (e) => {
@@ -519,7 +501,6 @@
             }, 800);
         }
 
-        // ===== 2. 打字機特效 =====
         const letterText = "王阿寶，\n這天把時間完全留給我好嗎？\n\n早點搭車車，\n一起去看海、吹風、吃美食，\n享受只屬於我們的浪漫約會。\n\n請問全世界最可愛的妳，\n願意答應我嗎？";
         let charIndex = 0;
 
@@ -540,7 +521,6 @@
             }
         }
 
-        // ===== 3. 平滑飛行的撒嬌按鈕 (修復消失 Bug) =====
         const funnyTexts = [
             '拜託啦🥺', 
             '點不到我😝', 
@@ -554,18 +534,16 @@
         let textIndex = 0;
 
         const moveNoButton = () => {
-            // 核心修復：將按鈕移出有 backdrop-filter 的卡片，直接放入 body
             if (noBtn.parentElement !== document.body) {
                 const rect = noBtn.getBoundingClientRect();
-                document.body.appendChild(noBtn); // 移到外層，座標才會真正對齊整個螢幕
+                document.body.appendChild(noBtn); 
                 noBtn.style.position = 'fixed';
                 noBtn.style.left = rect.left + 'px';
                 noBtn.style.top = rect.top + 'px';
-                noBtn.offsetHeight; // 強制瀏覽器重繪
+                noBtn.offsetHeight; 
             }
             
             const btnRect = noBtn.getBoundingClientRect();
-            // 預留安全距離，確保按鈕不會飛出螢幕外
             const safeWidth = window.innerWidth - btnRect.width - 40;
             const safeHeight = window.innerHeight - btnRect.height - 40;
             
@@ -575,34 +553,25 @@
             const randomX = Math.floor(Math.random() * maxX) + 20;
             const randomY = Math.floor(Math.random() * maxY) + 20;
 
-            // 觸發 CSS transition 讓按鈕平滑飛過去
             noBtn.style.left = `${randomX}px`;
             noBtn.style.top = `${randomY}px`;
-            
-            // 更換撒嬌文字
             noBtn.innerText = funnyTexts[textIndex];
             textIndex = (textIndex + 1) % funnyTexts.length;
-            
-            // 點綴特效：把背景稍微變紅一點點，假裝它在撒嬌
             noBtn.style.color = '#c98a7d';
             noBtn.style.borderColor = '#c98a7d';
-
-            // 彩蛋：當拒絕按鈕逃跑時，「我願意」的按鈕會發光放大，吸引她去點
             yesBtn.style.transform = 'scale(1.15)';
             setTimeout(() => { yesBtn.style.transform = 'scale(1)'; }, 400);
         };
 
-        // 支援滑鼠滑過與手機點擊
         noBtn.addEventListener('mouseover', moveNoButton);
         noBtn.addEventListener('touchstart', (e) => {
             e.preventDefault(); 
             moveNoButton();
         });
 
-        // ===== 4. 點擊我願意 =====
         yesBtn.addEventListener('click', () => {
             screen2.classList.add('hidden');
-            noBtn.style.display = 'none'; // 把逃跑的按鈕徹底藏起來
+            noBtn.style.display = 'none'; 
             
             setTimeout(() => {
                 screen3.classList.remove('hidden');
@@ -610,7 +579,6 @@
             }, 800);
         });
 
-        // ===== 5. 滿滿儀式感的飄落物特效 =====
         function createFallingItems() {
             const emojis = ['✨', '🌸', '❤️', '🥂', '🎟️', '✨'];
             for(let i = 0; i < 45; i++) {
